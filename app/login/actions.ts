@@ -17,7 +17,8 @@ export async function login(_: string | undefined, formData: FormData) {
   const u = process.env.AUTH_USER;
   const p = process.env.AUTH_PASSWORD;
   if (!u || !p) return "Server chưa cấu hình AUTH_USER / AUTH_PASSWORD.";
-  if (!same(user, u) || !same(pass, p)) return "Sai tên đăng nhập hoặc mật khẩu.";
+  if (!same(user, u) || !same(pass, p))
+    return "Sai tên đăng nhập hoặc mật khẩu.";
 
   (await cookies()).set(COOKIE, await createToken(user), {
     httpOnly: true,

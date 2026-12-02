@@ -16835,7 +16835,7 @@ T.theory = [
   { tag: 'Tiện ích', title: 'alias, history và phím tắt', body: [
     { pre: ['alias ll=\'ls -la\'', 'alias gs=\'git status\'', 'alias                       # liệt kê alias', 'unalias ll', 'type ll                      # xem ll là gì'], cap: 'alias: đặt tên ngắn cho lệnh dài' },
     { pre: ['history | tail -5           # 5 lệnh gần nhất', '!!                          # chạy lại lệnh vừa rồi', 'sudo !!                     # chạy lại lệnh vừa rồi với sudo', '!$                          # đối số cuối của lệnh trước', 'history | grep nginx        # tìm lệnh cũ', '!42                         # chạy lệnh số 42 trong history'], cap: 'history' },
-    { tbl: [['Phím', 'Tác dụng'], ['`Tab`', 'Tự hoàn thành tên lệnh/file (bấm hai lần để xem danh sách)'], ['`↑` `↓`', 'Duyệt lệnh cũ'], ['`Ctrl+R`', 'Tìm ngược trong history (gõ một phần lệnh)'], ['`Ctrl+C`', 'Ngắt lệnh đang chạy'], ['`Ctrl+L`', 'Xoá màn hình'], ['`Ctrl+A` / `Ctrl+E`', 'Về đầu / cuối dòng'], ['`Ctrl+D`', 'Thoát shell (EOF)']] },
+    { tbl: [['Phím', 'Tác dụng'], ['`Tab`', 'Tự hoàn thành tên lệnh/file (bấm hai lần để xem danh sách)'], ['`↑` `↓`', 'Duyệt lệnh cũ'], ['`Ctrl+R`', 'Tìm ngược trong history (gõ một phần lệnh)'], ['`Ctrl+C` / `Alt+C`', 'Ngắt lệnh đang chạy'], ['`Ctrl+L`', 'Xoá màn hình'], ['`Ctrl+A` / `Ctrl+E`', 'Về đầu / cuối dòng'], ['`Ctrl+D`', 'Thoát shell (EOF)']] },
     'alias chỉ có hiệu lực trong shell tương tác; script **không** dùng alias. Cần dùng trong script thì viết hàm hoặc dùng lệnh đầy đủ.'
   ] },
   { tag: 'Cấu hình', title: 'File khởi động: ~/.bashrc, ~/.profile, source', body: [
@@ -19824,7 +19824,7 @@ add('c1', {
     ] },
     { tag: 'Cú pháp', title: 'Biến môi trường, alias và lịch sử', body: [
       { pre: ['export TUTOR_HOME=~/tutor     # biến cho phiên hiện tại và tiến trình con', 'echo $TUTOR_HOME', "alias gw='cd ~/tutor/gateway'   # đặt lệnh tắt", 'history | tail -5                # 5 lệnh vừa gõ'] },
-      'Biến và alias chỉ sống trong phiên. Muốn giữ lâu dài, ghi vào `~/.bashrc`. Phím tắt: `Tab` hoàn thành tên, `↑` lệnh cũ, `Ctrl+C` huỷ, `Ctrl+L` xoá màn hình.'
+      'Biến và alias chỉ sống trong phiên. Muốn giữ lâu dài, ghi vào `~/.bashrc`. Phím tắt: `Tab` hoàn thành tên, `↑` lệnh cũ, `Ctrl+C` hoặc `Alt+C` huỷ, `Ctrl+L` xoá màn hình.'
     ] }
   ],
   quiz: [
@@ -26581,7 +26581,7 @@ Term.prototype.key = function (e) {
     e.preventDefault(); this.tab();
   } else if (e.ctrlKey && (e.key === 'l' || e.key === 'L')) {
     e.preventDefault(); this.out.textContent = '';
-  } else if (e.ctrlKey && (e.key === 'c' || e.key === 'C')) {
+  } else if ((e.ctrlKey || e.altKey) && (e.key === 'c' || e.key === 'C' || e.code === 'KeyC')) {
     e.preventDefault(); this.echo(inp.value + '^C'); inp.value = ''; this.buf = ''; this.setPrompt();
   }
 };
